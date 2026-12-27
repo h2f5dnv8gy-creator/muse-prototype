@@ -14,7 +14,7 @@ button,input,select{font:inherit}button{cursor:pointer}
 .brand{font-family:Marcellus,serif;letter-spacing:2px;font-size:19px}.ver{font-size:10px;color:var(--muted);letter-spacing:1px}
 .photo-band{height:66px;flex:none;background:linear-gradient(105deg,#385e79,#6d91a7 55%,#b2c2cb);color:#fff;padding:11px 20px;display:flex;align-items:center;justify-content:space-between}
 .photo-band small{font-size:10px;opacity:.8;letter-spacing:1.5px}.photo-band strong{font-size:17px;font-weight:500;display:block}
-main{flex:1;min-height:0;overflow:hidden;position:relative}
+main{flex:1;min-height:0;overflow:hidden;position:relative;touch-action:pan-y}
 .page{height:100%;display:none;flex-direction:column;min-height:0}.page.active{display:flex}
 .bottom{height:62px;flex:none;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding-bottom:env(safe-area-inset-bottom)}
 .nav{border:0;background:none;color:#81909a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;min-width:55px}.nav span:first-child{font-size:19px}.nav.active{color:var(--blue);font-weight:700}
@@ -141,6 +141,40 @@ function closeSheet(){document.getElementById('overlay').classList.remove('show'
 function renderAggregate(){let totals={};let contributing=[];retainers[current].slots.forEach(s=>{if(s.listed)return;contributing.push(s.name);expand(s.name,1,totals);});let entries=Object.entries(totals).sort((a,b)=>a[0].localeCompare(b[0],'ja'));document.getElementById('targetCount').textContent=`未出品 ${contributing.length} 枠を対象`;document.getElementById('baseKinds').textContent=entries.length+' 種類';document.getElementById('aggregateList').innerHTML=`<div class="group-label">一次素材（採集・入手する素材）</div>`+entries.map(([n,q])=>`<div class="mat-row"><div><div class="mat-name">${n}</div><div class="mat-source">未出品商材のレシピから集計</div></div><div><span class="mat-qty">${q}</span><span class="mat-unit">個</span></div></div>`).join('')+`<div class="group-label">集計対象の未出品商材</div><div style="font-size:10px;color:var(--muted);line-height:1.8;padding:0 2px">${contributing.length?contributing.join(' / '):'未出品の固定枠はありません'}</div>`;}
 function expand(name,mult,out){let r=recipes[name];if(!r){out[name]=(out[name]||0)+mult;return;}Object.entries(r).forEach(([child,q])=>expand(child,mult*q,out));}
 function toast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display='none',1800);}
+
+// Swipe navigation: edge swipes change sections when the current section has tabs;
+// center swipes change tabs. If there is only one tab, any horizontal swipe changes sections.
+const sectionOrder=['home','inventory','materials','sales','routine','savings','glamour','memo'];
+const edgeWidth=34, swipeThreshold=55, diagonalAllowance=0.7;
+let touchStart=null, swipeConsumed=false;
+const mainEl=document.querySelector('main');
+function activeSection(){return sectionOrder.findIndex(id=>document.getElementById(id).classList.contains('active'));}
+function sectionHasMultipleTabs(id){return id==='materials';}
+function changeSection(delta){
+  const idx=activeSection(), next=idx+delta;
+  if(next>=0 && next<sectionOrder.length) go(sectionOrder[next]);
+}
+function changeInnerTab(delta){
+  if(matTab==='list' && delta>0) setMatTab('sum');
+  else if(matTab==='sum' && delta<0) setMatTab('list');
+}
+mainEl.addEventListener('touchstart',e=>{
+  if(e.touches.length!==1){touchStart=null;return;}
+  const t=e.touches[0], rect=mainEl.getBoundingClientRect();
+  touchStart={x:t.clientX,y:t.clientY,edge:(t.clientX-rect.left<=edgeWidth || rect.right-t.clientX<=edgeWidth),section:sectionOrder[activeSection()]};
+  swipeConsumed=false;
+},{passive:true});
+mainEl.addEventListener('touchend',e=>{
+  if(!touchStart || !e.changedTouches.length)return;
+  const t=e.changedTouches[0],dx=t.clientX-touchStart.x,dy=t.clientY-touchStart.y;
+  const start=touchStart;touchStart=null;
+  if(Math.abs(dx)<swipeThreshold || Math.abs(dx)<Math.abs(dy)*diagonalAllowance)return;
+  const delta=dx<0?1:-1;
+  const hasTabs=sectionHasMultipleTabs(start.section);
+  if(!hasTabs){changeSection(delta);return;}
+  if(start.edge){changeSection(delta);return;}
+  changeInnerTab(delta);
+},{passive:true});
 renderSlots();renderAggregate();
 </script>
 </body></html>
