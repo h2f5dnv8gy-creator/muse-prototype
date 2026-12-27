@@ -3,191 +3,144 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#263e55">
-<title>MUSE prototype</title>
+<title>MUSE prototype v4</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;500;600;700&display=swap');
-:root{--navy:#263e55;--blue:#52718a;--ink:#252d34;--muted:#83909a;--line:#e3e8eb;--paper:#f5f6f7;--white:#fff}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#e9edf0;color:var(--ink);font-family:"M PLUS 1",system-ui,sans-serif}
-body{overscroll-behavior-x:contain}
-button,input,select{font:inherit}
-button{cursor:pointer}
-#app{max-width:780px;min-height:100dvh;margin:auto;background:var(--paper);display:flex;flex-direction:column;box-shadow:0 0 30px #152b3b14}
-header{background:var(--navy);color:white;padding:15px 19px 13px;display:flex;justify-content:space-between;align-items:center}
-.brand{font-family:Georgia,serif;font-size:25px;letter-spacing:3px}.subtitle{font-size:9px;letter-spacing:1.5px;opacity:.7}
-.band{height:72px;background:linear-gradient(110deg,#263e55,#52718a 52%,#9aabb5);position:relative}
-.band:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 25%,#ffffff13 25.2%,transparent 25.5%,transparent 66%,#ffffff16 66.2%,transparent 66.5%)}
-.band span{position:absolute;bottom:12px;left:18px;color:white;font-size:10px;letter-spacing:2px}
-main{flex:1;padding:19px 17px 24px;min-height:520px}
-.pagehead{display:flex;justify-content:space-between;align-items:end;margin-bottom:17px}
-.eyebrow{font-size:9px;letter-spacing:1.8px;color:var(--muted)}
-h1{font-size:23px;font-weight:600;margin:2px 0 0;letter-spacing:1px}
-.date{font:12px Georgia,serif;color:#82909a}
-.panel,.record{background:white;border:1px solid var(--line);border-radius:13px;padding:14px;margin-bottom:11px}
-.panel-title{font-size:11px;color:var(--muted);letter-spacing:1px}
-.big{font:27px Georgia,serif;color:#344f66;margin:3px 0}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:17px}
-.home-tile{min-height:88px;border:1px solid var(--line);border-radius:13px;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#49677e}
-.home-tile .ico{font-size:22px}.home-tile .name{font-size:10px;color:var(--ink)}
-.home-tile.future{border-style:dashed;background:#f8f9fa;color:#a0aab1}
-.tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 0 11px;scrollbar-width:thin;scrollbar-color:#9aa8b2 transparent;margin-bottom:8px}
-.tab{white-space:nowrap;border:1px solid #d8e0e5;border-radius:22px;background:white;padding:7px 13px;font-size:11px}
-.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.name{font-size:13px;font-weight:600}.sub{font-size:10px;color:var(--muted);margin-top:4px}
-.pill{font-size:10px;padding:4px 8px;background:#edf1f4;color:#526778;border-radius:20px;white-space:nowrap}
-.btn{border:0;border-radius:9px;background:var(--navy);color:white;padding:10px 14px;font-size:11px}
-.btn.secondary{background:white;color:#425b70;border:1px solid #d8e0e5}
-.btn.danger{background:#8a4a4a}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.note{font-size:10px;color:var(--muted);line-height:1.7}
-.scroll-area{height:330px;overflow:auto;padding-right:10px;position:relative;overscroll-behavior:contain}
-.field{display:flex;flex-direction:column;gap:5px;margin:10px 0;font-size:11px;color:#60717d}
-.field input,.field select{width:100%;border:1px solid #d8e0e5;border-radius:8px;padding:10px;background:white;color:var(--ink);font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.stat{background:white;border:1px solid var(--line);border-radius:12px;padding:12px}
-.stat strong{display:block;font:22px Georgia,serif;color:#344f66;margin-top:4px}
-.empty{border:1px dashed #d6dfe4;border-radius:12px;padding:18px;text-align:center;color:#89969f;font-size:11px;background:#fafbfc}
-footer{background:white;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(8,1fr);padding:8px 3px max(8px,env(safe-area-inset-bottom))}
-.nav{border:0;background:transparent;color:#8a969f;font-size:9px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:3px 0}
-.nav .ico{font-size:16px}.nav.active{color:var(--navy);font-weight:700}
-.modal-back{position:fixed;inset:0;background:#10202e77;display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
-.modal{background:white;border-radius:16px;padding:18px;width:min(100%,440px);max-height:90dvh;overflow:auto}
-.modal h2{font-size:17px;margin:0 0 12px}
-
-.home-layout{min-height:clamp(500px,calc(100dvh - 250px),760px);display:flex;flex-direction:column}
-.home-photo-wrap{flex:1;min-height:230px;display:flex;align-items:center;justify-content:center;padding:14px 0 20px}
-.home-photo{width:100%;max-width:620px;aspect-ratio:16/9;border-radius:15px;overflow:hidden;position:relative;background:linear-gradient(135deg,#dce5e9,#b9c9d0 48%,#839ba8);box-shadow:0 8px 24px #263e5512}
-.home-photo img{width:100%;height:100%;object-fit:cover;display:block}
-.photo-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-shadow:0 1px 5px #25394a66;background:linear-gradient(155deg,#8299a5aa,#263e5566)}
-.photo-placeholder .camera{font-size:34px;margin-bottom:8px}.photo-placeholder strong{font-size:13px;letter-spacing:1px}.photo-placeholder small{font-size:10px;margin-top:5px;opacity:.9}
-.home-bottom{padding-top:8px}.home-bottom .grid{margin-top:0}.home-tile{min-height:72px}
-.home-tile.future{pointer-events:none}
-.savings-hero{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:12px}
-.savings-art{height:180px;border-radius:12px;background:linear-gradient(180deg,#eaf0f1,#d9e4e2);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;margin-bottom:17px;overflow:hidden}
-.savings-art .stage-icon{font-size:76px;line-height:1.1;filter:drop-shadow(0 5px 4px #324b3b22)}
-.savings-art .stage-name{font-size:12px;color:#50666b;letter-spacing:1px;font-weight:600}
-.progress-track{height:12px;background:#e8edef;border-radius:20px;overflow:hidden;margin:9px 0 7px}
-.progress-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#6f9a91,#3d7067);transition:width .2s}
-.savings-numbers{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.savings-numbers strong{font:23px Georgia,serif;color:#344f66}
-@media(min-width:600px){main{padding:24px 28px}.grid{gap:13px}.home-tile{min-height:82px}.home-photo-wrap{padding:18px 0 28px}}
-
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;500;600;700&family=Marcellus&display=swap');
+:root{--ink:#263746;--muted:#778894;--blue:#477da4;--pale:#eaf1f5;--line:#dce5ea;--paper:#f7f9fa;--green:#4e8b70;--gold:#ad8750;--red:#b86c65}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e9eef1;color:var(--ink);font-family:'M PLUS 1',sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+#app{height:100dvh;max-width:560px;margin:auto;background:var(--paper);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 30px #24374612}
+.top{height:48px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#fff;border-bottom:1px solid var(--line)}
+.brand{font-family:Marcellus,serif;letter-spacing:2px;font-size:19px}.ver{font-size:10px;color:var(--muted);letter-spacing:1px}
+.photo-band{height:66px;flex:none;background:linear-gradient(105deg,#385e79,#6d91a7 55%,#b2c2cb);color:#fff;padding:11px 20px;display:flex;align-items:center;justify-content:space-between}
+.photo-band small{font-size:10px;opacity:.8;letter-spacing:1.5px}.photo-band strong{font-size:17px;font-weight:500;display:block}
+main{flex:1;min-height:0;overflow:hidden;position:relative}
+.page{height:100%;display:none;flex-direction:column;min-height:0}.page.active{display:flex}
+.bottom{height:62px;flex:none;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding-bottom:env(safe-area-inset-bottom)}
+.nav{border:0;background:none;color:#81909a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;min-width:55px}.nav span:first-child{font-size:19px}.nav.active{color:var(--blue);font-weight:700}
+.pad{padding:13px 16px}.eyebrow{font-size:10px;color:var(--muted);letter-spacing:1.2px}.section-title{font-size:16px;font-weight:700;margin:2px 0 9px}
+.switch{display:flex;background:#eaf0f3;border-radius:10px;padding:3px;gap:3px}.switch button{flex:1;border:0;background:transparent;border-radius:8px;padding:8px 4px;color:#71818c;font-size:12px}.switch button.active{background:#fff;color:var(--blue);font-weight:700;box-shadow:0 1px 4px #1c354012}
+.subtabs{display:flex;gap:7px;padding:10px 16px 8px;flex:none}.subtabs button{border:1px solid var(--line);background:#fff;color:#71818c;border-radius:18px;padding:6px 13px;font-size:11px}.subtabs button.active{background:var(--blue);border-color:var(--blue);color:white}
+.summary{display:flex;justify-content:space-between;align-items:center;padding:0 17px 8px;font-size:11px;color:var(--muted);flex:none}.summary b{color:var(--ink);font-size:13px}
+.slots-wrap{flex:1;min-height:0;overflow:auto;padding:0 12px 8px;scrollbar-width:thin}
+.slot-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.slot{border:1px solid var(--line);border-radius:8px;background:#fff;min-height:45px;padding:5px 7px;display:flex;align-items:center;gap:6px;text-align:left;min-width:0}
+.slot.done{background:#f0f7f3;border-color:#c8dfd2}.num{width:19px;height:19px;border-radius:6px;background:#edf1f3;color:#71818c;display:grid;place-items:center;font-size:9px;flex:none}.slot.done .num{background:#d9ebe0;color:var(--green)}
+.slot-info{min-width:0;flex:1}.slot-name{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}.slot-meta{font-size:8px;color:var(--muted);white-space:nowrap}
+.state{font-size:8px;border-radius:10px;padding:3px 5px;white-space:nowrap;color:#7d8991;background:#edf1f3}.done .state{color:#3f7c61;background:#dceee3}
+.free-area{padding:8px 16px 10px;border-top:1px solid var(--line);background:#f8fafb;flex:none}.free-head{display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-bottom:5px}.free-row{display:flex;gap:7px}.free-card{flex:1;border:1px dashed #c6d2d9;background:white;border-radius:7px;padding:6px;font-size:10px;color:var(--muted)}
+/* materials aggregate */
+.aggregate-head{padding:0 16px 8px;flex:none}.aggregate-note{font-size:10px;line-height:1.6;color:var(--muted);margin-top:6px}
+.aggregate-list{flex:1;min-height:0;overflow:auto;padding:0 16px 10px}
+.group-label{font-size:11px;color:var(--muted);font-weight:700;margin:10px 0 6px}
+.mat-row{display:flex;align-items:center;justify-content:space-between;padding:9px 11px;background:white;border:1px solid var(--line);border-radius:8px;margin-bottom:5px}
+.mat-name{font-size:12px;font-weight:600}.mat-source{font-size:9px;color:var(--muted);margin-top:2px}.mat-qty{font-family:Marcellus,serif;font-size:20px;color:var(--blue)}.mat-unit{font-size:9px;color:var(--muted);margin-left:3px}
+.total-banner{display:flex;justify-content:space-between;align-items:center;background:#edf3f6;border-radius:9px;padding:10px 12px;margin:7px 0}.total-banner strong{font-size:13px}.total-banner span{font-size:10px;color:var(--muted)}
+/* other pages */
+.home-content{flex:1;display:flex;flex-direction:column;padding:16px;min-height:0}.memory{flex:1;min-height:0;display:grid;place-items:center;color:#83939d;text-align:center;border:1px dashed #d8e1e6;border-radius:12px;background:linear-gradient(145deg,#f2f6f8,#e8eff3);margin:8px 0 14px}.memory .symbol{font-size:38px;opacity:.45}.memory p{font-size:11px;line-height:1.8}
+.home-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.home-tile{border:1px solid var(--line);background:white;border-radius:9px;padding:10px 2px;text-align:center;font-size:10px;color:var(--ink)}.home-tile i{display:block;font-style:normal;font-size:19px;margin-bottom:4px}
+.savings-content{padding:18px;display:flex;flex-direction:column;gap:14px}.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:14px}.big-number{font-family:Marcellus,serif;font-size:30px;color:var(--blue)}.bar{height:8px;background:#e9eef1;border-radius:9px;overflow:hidden;margin:9px 0}.bar div{height:100%;background:#6d9cba;width:42%}.stage{height:190px;border-radius:10px;background:linear-gradient(150deg,#e9f0f4,#cbdbe4);display:grid;place-items:center;text-align:center;color:#5b788b}.stage .tree{font-size:58px}.stage small{display:block;font-size:10px}
+.overlay{position:fixed;inset:0;background:#17263370;display:none;align-items:flex-end;justify-content:center;z-index:5}.overlay.show{display:flex}.sheet{width:min(560px,100%);background:#fff;border-radius:18px 18px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px #142b3b20}.sheet h3{font-size:16px;margin:0 0 12px}.field{margin:10px 0}.field label{display:block;font-size:10px;color:var(--muted);margin-bottom:4px}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fbfcfd;font-size:13px;color:var(--ink)}.actions{display:flex;gap:8px;margin-top:14px}.actions button{flex:1;border:0;border-radius:8px;padding:11px;font-size:12px}.primary{background:var(--blue);color:#fff}.secondary{background:#edf1f3;color:#5c6c77}.danger{background:#f8ecea;color:var(--red)}
+.toast{position:fixed;bottom:75px;left:50%;transform:translateX(-50%);background:#243746;color:white;padding:9px 15px;border-radius:20px;font-size:11px;display:none;z-index:8;white-space:nowrap}
+@media(max-height:700px){.photo-band{height:52px}.top{height:42px}.bottom{height:54px}.slot{min-height:39px}.slots-wrap{padding-bottom:4px}.pad{padding-top:8px;padding-bottom:8px}.subtabs{padding-top:7px;padding-bottom:6px}}
 </style>
 </head>
 <body>
 <div id="app">
-<header><div><div class="brand">MUSE</div><div class="subtitle">FINAL FANTASY XIV MANAGEMENT</div></div><div class="subtitle">PROTOTYPE</div></header>
-<div class="band"><span>YOUR EORZEA, ORGANIZED.</span></div>
-<main id="main"></main>
-<div style="text-align:center;padding:0 12px 9px;color:#89949c;font-size:9px">左右スワイプでセクション移動 · 画面端からのスワイプはブラウザ操作を優先</div>
-<footer id="nav"></footer>
+<header class="top"><div class="brand">MUSE</div><div class="ver">PROTOTYPE / V4</div></header>
+<div class="photo-band"><div><small id="band-kicker">YOUR EORZEA LOG</small><strong id="band-title">今日の記録</strong></div><div style="font-size:23px;opacity:.7">✧</div></div>
+<main>
+<section class="page active" id="home">
+ <div class="home-content">
+  <div class="eyebrow">A MOMENT IN EORZEA</div>
+  <div class="memory"><div><div class="symbol">✧</div><p>思い出のスクリーンショット<br><small>写真エリア（サンプル）</small></p></div></div>
+  <div class="home-grid">
+   <button class="home-tile" onclick="go('inventory')"><i>▦</i>所持品</button>
+   <button class="home-tile" onclick="go('materials')"><i>◇</i>商材管理</button>
+   <button class="home-tile" onclick="go('sales')"><i>◷</i>売却記録</button>
+   <button class="home-tile" onclick="go('routine')"><i>✓</i>ルーティン</button>
+   <button class="home-tile" onclick="go('savings')"><i>♧</i>貯蓄</button>
+   <button class="home-tile" onclick="go('glamour')"><i>✦</i>ミラプリ</button>
+   <button class="home-tile" onclick="go('memo')"><i>▤</i>メモ</button>
+   <button class="home-tile" onclick="toast('将来の拡張用スペース')"><i>＋</i>Coming</button>
+  </div>
+ </div>
+</section>
+<section class="page" id="materials">
+ <div class="pad" style="padding-bottom:6px"><div class="eyebrow">MARKET MANAGEMENT</div><div class="section-title">商材管理</div>
+  <div class="switch" id="retainerSwitch"><button class="active" onclick="setRetainer(0)">Shion-aster</button><button onclick="setRetainer(1)">Fraise-ogitii</button></div>
+ </div>
+ <div class="subtabs"><button id="listTab" class="active" onclick="setMatTab('list')">商材一覧</button><button id="sumTab" onclick="setMatTab('sum')">素材集計</button></div>
+ <div id="listView" class="page active" style="flex:1;min-height:0">
+  <div class="summary"><span>固定枠 <b id="listedCount">0 / 19</b> 出品済み</span><span>固定枠19件を常時表示</span></div>
+  <div class="slots-wrap"><div class="slot-grid" id="slotGrid"></div></div>
+  <div class="free-area"><div class="free-head"><span>自由枠</span><span style="color:var(--muted);font-weight:400">固定枠の集計対象外</span></div><div class="free-row"><div class="free-card" onclick="openFree(0)">＋ 自由枠 1</div><div class="free-card" onclick="openFree(1)">＋ 自由枠 2</div></div></div>
+ </div>
+ <div id="sumView" style="display:none;flex:1;min-height:0;flex-direction:column">
+  <div class="aggregate-head"><div class="total-banner"><div><strong>一次素材の必要総数</strong><br><span id="targetCount">未出品の固定枠を集計</span></div><strong id="baseKinds">— 種類</strong></div><div class="aggregate-note">未出品の固定枠に必要な素材をレシピの末端まで分解し、同じ一次素材を合算した参考値。出品済みの枠・自由枠は含みません。</div><div class="aggregate-note" style="color:#a27c48">※サンプルレシピによる仮データ。実際の固定商材・レシピ確定後に置き換えます。</div></div>
+  <div class="aggregate-list" id="aggregateList"></div>
+ </div>
+</section>
+<section class="page" id="inventory"><div class="pad"><div class="eyebrow">INVENTORY</div><div class="section-title">所持品</div><p style="font-size:12px;color:var(--muted)">所持品データの表示エリア（プロトタイプ）</p></div></section>
+<section class="page" id="sales"><div class="pad"><div class="eyebrow">SALES RECORD</div><div class="section-title">売却記録</div><p style="font-size:12px;color:var(--muted)">商材管理から登録した売却記録がここに蓄積される想定。</p></div></section>
+<section class="page" id="routine"><div class="pad"><div class="eyebrow">ROUTINE</div><div class="section-title">ルーティン</div></div></section>
+<section class="page" id="savings"><div class="pad"><div class="eyebrow">SAVINGS</div><div class="section-title">貯蓄</div><div class="savings-content"><div class="panel"><div class="eyebrow">CURRENT GIL</div><div class="big-number">4,250,000</div><div class="bar"><div></div></div><div style="font-size:10px;color:var(--muted)">目標 10,000,000 gil　/　42.5%</div></div><div class="stage"><div><div class="tree">🌱</div><strong>旅の途中</strong><small>目標達成に向けて成長中</small></div></div><div class="panel" style="font-size:11px;color:var(--muted)">達成済みの目標は履歴から4段階すべてを振り返れる設計。</div></div></section>
+<section class="page" id="glamour"><div class="pad"><div class="eyebrow">GLAMOUR</div><div class="section-title">ミラプリ</div></div></section>
+<section class="page" id="memo"><div class="pad"><div class="eyebrow">MEMO</div><div class="section-title">メモ</div></div></section>
+</main>
+<nav class="bottom">
+ <button class="nav active" data-page="home" onclick="go('home')"><span>⌂</span>ホーム</button>
+ <button class="nav" data-page="inventory" onclick="go('inventory')"><span>▦</span>所持品</button>
+ <button class="nav" data-page="materials" onclick="go('materials')"><span>◇</span>商材</button>
+ <button class="nav" data-page="sales" onclick="go('sales')"><span>◷</span>売却</button>
+ <button class="nav" data-page="savings" onclick="go('savings')"><span>♧</span>貯蓄</button>
+</nav>
 </div>
-<div id="modal-root"></div>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeSheet()"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
 <script>
-(()=>{
-const sections=[
-['home','ホーム','⌂'],['inventory','所持品','▤'],['materials','商材管理','◇'],['sales','売却記録','￥'],
-['routine','日課','✓'],['savings','貯蓄','◉'],['glamour','ミラプリ','✧'],['memo','メモ','▧']
+const names=['黒にかわ','アイアンインゴット','ミスリルインゴット','毛糸','綿布','ウォルナット材','オーク材','アルドゴートレザー','ギガントードレザー','ラバー','ガラス板','にかわ','亜麻糸','亜麻布','シルバーインゴット','エレクトラムインゴット','マホガニー材','ローズウッド材','不織布'];
+const retainers=[
+ {name:'Shion-aster',slots:[]},
+ {name:'Fraise-ogitii',slots:[]}
 ];
-const tabs={inventory:['すべて','所持品','リテイナー','倉庫'],materials:['固定枠','自由枠'],sales:['売却履歴','集計'],routine:['デイリー','ウィークリー'],glamour:['コーディネート'],memo:['メモ一覧']};
-let page='home',tab=0;
-let listings=[
-{id:1,item:'黒にかわ',qty:10,price:2180,status:'出品中',date:'2026-12-25'},
-{id:2,item:'亜麻糸',qty:20,price:3400,status:'出品中',date:'2026-12-24'}
-];
-let sales=[
-{id:1,item:'黒にかわ',qty:10,amount:21816,date:'2026-12-23 20:56'}
-];
-let memos=[];
-let memoryPhotos=[];
-let savingsCurrent=350000, savingsGoal=1000000;
-const main=document.getElementById('main'),nav=document.getElementById('nav');
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function go(p){page=p;tab=0;render()}
-function head(title){return `<div class="pagehead"><div><div class="eyebrow">MUSE / ${title.toUpperCase()}</div><h1>${title}</h1></div><div class="date">2026</div></div>`}
-function tile(s){return `<button class="home-tile ${s[0]==='memo'?'future':''}" data-go="${s[0]}"><span class="ico">${s[2]}</span><span class="name">${s[0]==='memo'?'将来用':s[1]}</span></button>`}
-function card(title,sub,pill,extra=''){return `<div class="record"><div class="row"><div><div class="name">${esc(title)}</div><div class="sub">${esc(sub)}</div></div><span class="pill">${esc(pill)}</span></div>${extra}</div>`}
-function renderHome(){
-const photo=memoryPhotos.length?memoryPhotos[Math.floor(Math.random()*memoryPhotos.length)]:null;
-return `<div class="home-layout">${head('ホーム')}<div class="home-photo-wrap"><div class="home-photo">${photo?`<img src="${photo}" alt="思い出の写真">`:`<div class="photo-placeholder"><div class="camera">▧</div><strong>思い出の写真</strong><small>登録した写真からランダムに表示</small></div>`}</div></div><div class="home-bottom"><div class="grid">${sections.slice(1).map(tile).join('')}<div class="home-tile future"><span class="ico">＋</span><span class="name">COMING SOON</span></div></div></div></div>`
-}
-function renderListings(){return `<div class="row" style="margin-bottom:10px"><div class="note">出品中の商品情報を管理</div><button class="btn" id="add-listing">＋ 出品登録</button></div>`+listings.map(x=>card(x.item,`${x.qty}個 · ${x.price.toLocaleString()} gil · ${x.date}`,x.status,`<div class="actions"><button class="btn secondary" data-edit-list="${x.id}">編集</button><button class="btn secondary" data-sell="${x.id}">売却登録</button><button class="btn secondary" data-withdraw="${x.id}">取り下げ</button></div>`)).join('')+`<div class="note">固定枠の規定数に満たない場合は、出品登録時に実際の個数を入力。</div>`}
-function renderSales(){return `<div class="stats"><div class="stat"><div class="panel-title">売却件数</div><strong>${sales.length}</strong></div><div class="stat"><div class="panel-title">売却金額</div><strong>${sales.reduce((a,x)=>a+x.amount,0).toLocaleString()}</strong><div class="note">gil</div></div></div><div style="height:12px"></div>`+(sales.length?sales.map(x=>card(x.item,`${x.qty}個 · ${x.date}`,`${x.amount.toLocaleString()} gil`,`<div class="actions"><button class="btn secondary" data-edit-sale="${x.id}">履歴を編集</button></div>`)).join(''):`<div class="empty">売却履歴はまだありません。<br>売却登録は商材管理から行います。</div>`)}
-function renderOther(){
-const id=page, title=sections.find(x=>x[0]===id)[1];
-let body='';
-if(id==='inventory')body=card('所持品','Lodestoneから同期する所持品データ','同期対象')+card('リテイナー','所持品一覧','同期対象');
-if(id==='routine')body=card('デイリー','毎日 00:00 リセット','未完了')+card('ウィークリー','火曜 17:00 リセット','未完了')+card('やる気がある日','毎日 00:00 リセット','未完了');
-if(id==='savings'){
-const pct=savingsGoal>0?Math.min(100,Math.round(savingsCurrent/savingsGoal*100)):0;
-const stage=pct<25?0:pct<50?1:pct<75?2:3;
-const stages=[['🌱','芽生え'],['🌿','成長'],['🪴','大きく成長'],['🌳','目標達成間近']];
-body=`<div class="savings-hero"><div class="savings-art"><div class="stage-icon">${stages[stage][0]}</div><div class="stage-name">${stages[stage][1]}</div></div><div class="panel-title">SAVINGS GOAL</div><div class="savings-numbers"><div><div class="note">現在の所持ギル</div><strong>${savingsCurrent.toLocaleString()} gil</strong></div><div style="text-align:right"><div class="note">目標額</div><strong>${savingsGoal.toLocaleString()} gil</strong></div></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div><div class="row"><span class="note">達成率 ${pct}%</span><span class="note">残り ${Math.max(0,savingsGoal-savingsCurrent).toLocaleString()} gil</span></div></div><div class="record"><div class="name">表示確認用の進捗調整</div><div class="sub">スライダーで4段階の画像切り替えを試せます</div><input id="savings-preview" type="range" min="0" max="100" value="${pct}" style="width:100%;margin-top:13px"><div class="note">実際の所持ギルはLodestone同期、目標額は手動設定を想定。</div></div>`;
-}
-if(id==='glamour')body=card('コーディネート','画像・入手経路を保存','登録済み')+`<button class="btn" id="generic-add">＋ 登録</button>`;
-if(id==='memo')body=card('メモ','今日または明日を指定','未完了')+`<button class="btn" id="generic-add">＋ メモを追加</button>`;
-return body;
-}
-function render(){
-const title=sections.find(x=>x[0]===page)[1];
-if(page==='home')main.innerHTML=renderHome();
-else{
-let html=head(title);
-if(tabs[page])html+=`<div class="tabs">${tabs[page].map((t,i)=>`<button class="tab ${tab===i?'active':''}" data-tab="${i}">${t}</button>`).join('')}</div>`;
-if(page==='materials')html+=renderListings();
-else if(page==='sales')html+=renderSales();
-else html+=renderOther();
-main.innerHTML=html;
-}
-nav.innerHTML=sections.map(s=>`<button class="nav ${page===s[0]?'active':''}" data-nav="${s[0]}"><span class="ico">${s[2]}</span><span>${s[1]}</span></button>`).join('');
-document.querySelectorAll('[data-go],[data-nav]').forEach(b=>b.onclick=()=>go(b.dataset.go||b.dataset.nav));
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=+b.dataset.tab;render()});
-const add=document.getElementById('add-listing');if(add)add.onclick=()=>listingForm();
-document.querySelectorAll('[data-edit-list]').forEach(b=>b.onclick=()=>listingForm(+b.dataset.editList));
-document.querySelectorAll('[data-sell]').forEach(b=>b.onclick=()=>sellForm(+b.dataset.sell));
-document.querySelectorAll('[data-withdraw]').forEach(b=>b.onclick=()=>{const x=listings.find(x=>x.id==b.dataset.withdraw);x.status='取り下げ';render()});
-document.querySelectorAll('[data-edit-sale]').forEach(b=>b.onclick=()=>saleForm(+b.dataset.editSale));
-const generic=document.getElementById('generic-add');if(generic)generic.onclick=()=>alert('この画面は表示確認用の試作品です。入力データは保存されません。');
-const preview=document.getElementById('savings-preview');if(preview)preview.onchange=()=>{savingsCurrent=Math.round(savingsGoal*(+preview.value/100));render()};
-}
-function modal(title,fields,onSave){
-const root=document.getElementById('modal-root');
-root.innerHTML=`<div class="modal-back"><div class="modal"><h2>${title}</h2><form id="edit-form">${fields}<div class="actions"><button class="btn" type="submit">保存</button><button class="btn secondary" type="button" id="cancel">キャンセル</button></div><p class="note">試作品のため、入力内容はこの画面を開いている間だけ保持されます。</p></form></div></div>`;
-root.querySelector('#cancel').onclick=()=>root.innerHTML='';
-root.querySelector('form').onsubmit=e=>{e.preventDefault();onSave(new FormData(e.target));root.innerHTML='';render()};
-}
-function field(label,name,value,type='text'){return `<label class="field">${label}<input name="${name}" type="${type}" value="${esc(value??'')}" required></label>`}
-function listingForm(id){
-const x=id?listings.find(x=>x.id===id):{item:'',qty:1,price:0,date:'2026-12-26'};
-modal(id?'出品情報を編集':'出品登録',field('商品名','item',x.item)+field('実際の出品個数','qty',x.qty,'number')+field('出品価格（合計）','price',x.price,'number')+field('出品日','date',x.date,'date'),f=>{
-if(id)Object.assign(x,{item:f.get('item'),qty:+f.get('qty'),price:+f.get('price'),date:f.get('date')});
-else listings.push({id:Date.now(),item:f.get('item'),qty:+f.get('qty'),price:+f.get('price'),date:f.get('date'),status:'出品中'});
-});
-}
-function sellForm(id){
-const x=listings.find(x=>x.id===id);
-modal('売却登録',field('商品名','item',x.item)+field('売却個数','qty',x.qty,'number')+field('受取金額（ギル）','amount',x.price,'number')+field('売却日時','date',new Date().toISOString().slice(0,16),'datetime-local'),f=>{
-sales.push({id:Date.now(),item:f.get('item'),qty:+f.get('qty'),amount:+f.get('amount'),date:f.get('date').replace('T',' ')});
-x.status='売却済み';
-});
-}
-function saleForm(id){
-const x=sales.find(x=>x.id===id);
-modal('売却履歴を編集',field('商品名','item',x.item)+field('売却個数','qty',x.qty,'number')+field('受取金額（ギル）','amount',x.amount,'number')+field('売却日時','date',x.date.replace(' ','T'),'datetime-local'),f=>Object.assign(x,{item:f.get('item'),qty:+f.get('qty'),amount:+f.get('amount'),date:f.get('date').replace('T',' ')}));
-}
-let startX=0,startY=0,started=false;
-main.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;startX=e.touches[0].clientX;startY=e.touches[0].clientY;started=true},{passive:true});
-main.addEventListener('touchend',e=>{
-if(!started||!e.changedTouches.length)return;started=false;
-const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;
-if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*0.7)return;
-const idx=sections.findIndex(s=>s[0]===page),next=idx+(dx<0?1:-1);
-if(next>=0&&next<sections.length)go(sections[next][0]);
-},{passive:true});
-render();
-})();
+retainers.forEach((r,ri)=>{for(let i=0;i<19;i++)r.slots.push({name:names[i],listed:(ri===0?[0,2,4,7,10,14]:[1,3,5,8,11,15,17]).includes(i),qty:99,price:1500,fee:5});});
+let current=0,matTab='list',sales=[];
+const recipes={
+ '黒にかわ':{'アルドゴートレザー':1,'にかわ':1},
+ 'アイアンインゴット':{'鉄鉱':3},
+ 'ミスリルインゴット':{'霊銀鉱':4},
+ '毛糸':{'フリース':2},
+ '綿布':{'綿糸':3},
+ 'ウォルナット材':{'ウォルナット原木':3},
+ 'オーク材':{'オーク原木':3},
+ 'アルドゴートレザー':{'アルドゴートの粗皮':1,'アルメン':1},
+ 'ギガントードレザー':{'ギガントードの粗皮':1,'アルメン':1},
+ 'ラバー':{'生ゴム':1},
+ 'ガラス板':{'珪砂':2,'岩塩':1},
+ 'にかわ':{'骨片':2},
+ '亜麻糸':{'亜麻':2},
+ '亜麻布':{'亜麻糸':3},
+ 'シルバーインゴット':{'銀鉱':3},
+ 'エレクトラムインゴット':{'青金鉱':4},
+ 'マホガニー材':{'マホガニー原木':3},
+ 'ローズウッド材':{'ローズウッド原木':3},
+ '不織布':{'フリース':2,'草綿':1}
+};
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===id));let title={home:'今日の記録',materials:'商材管理',inventory:'所持品',sales:'売却記録',routine:'ルーティン',savings:'貯蓄',glamour:'ミラプリ',memo:'メモ'}[id];document.getElementById('band-title').textContent=title;document.getElementById('band-kicker').textContent=id==='materials'?'MARKET MANAGEMENT':'YOUR EORZEA LOG';}
+function setRetainer(i){current=i;document.querySelectorAll('#retainerSwitch button').forEach((b,j)=>b.classList.toggle('active',i===j));renderSlots();renderAggregate();}
+function setMatTab(t){matTab=t;document.getElementById('listTab').classList.toggle('active',t==='list');document.getElementById('sumTab').classList.toggle('active',t==='sum');document.getElementById('listView').style.display=t==='list'?'flex':'none';document.getElementById('sumView').style.display=t==='sum'?'flex':'none';if(t==='sum')renderAggregate();}
+function renderSlots(){const slots=retainers[current].slots;document.getElementById('listedCount').textContent=slots.filter(s=>s.listed).length+' / 19';document.getElementById('slotGrid').innerHTML=slots.map((s,i)=>`<button class="slot ${s.listed?'done':''}" onclick="openSlot(${i})"><span class="num">${i+1}</span><span class="slot-info"><span class="slot-name">${s.name}</span><span class="slot-meta">${s.listed?`数量 ${s.qty} ・ ${s.price.toLocaleString()} gil`:'タップして出品登録'}</span></span><span class="state">${s.listed?'出品済み':'未出品'}</span></button>`).join('');}
+function openSlot(i){let s=retainers[current].slots[i];if(!s.listed){document.getElementById('sheet').innerHTML=`<h3>${s.name}｜出品登録</h3><div class="field"><label>出品数量</label><input id="qty" type="number" value="99" min="1"></div><div class="field"><label>出品価格（1個あたり）</label><input id="price" type="number" value="1500" min="1"></div><div class="field"><label>手数料</label><select id="fee"><option value="3">3%</option><option value="5" selected>5%</option></select></div><div class="actions"><button class="secondary" onclick="closeSheet()">キャンセル</button><button class="primary" onclick="registerSlot(${i})">出品登録</button></div>`;}else{document.getElementById('sheet').innerHTML=`<h3>${s.name}｜出品済み</h3><div class="field"><label>出品数量</label><input id="qty" type="number" value="${s.qty}"></div><div class="field"><label>出品価格（1個あたり）</label><input id="price" type="number" value="${s.price}"></div><div class="field"><label>手数料</label><select id="fee"><option value="3" ${s.fee==3?'selected':''}>3%</option><option value="5" ${s.fee==5?'selected':''}>5%</option></select></div><div class="actions"><button class="secondary" onclick="closeSheet()">閉じる</button><button class="primary" onclick="editSlot(${i})">変更を保存</button></div><div class="actions"><button class="secondary" onclick="recordSale(${i})">売却登録</button><button class="danger" onclick="withdraw(${i})">取り下げ</button></div>`;}document.getElementById('overlay').classList.add('show');}
+function registerSlot(i){let s=retainers[current].slots[i];s.qty=+document.getElementById('qty').value;s.price=+document.getElementById('price').value;s.fee=+document.getElementById('fee').value;s.listed=true;closeSheet();renderSlots();renderAggregate();toast('出品情報を登録した');}
+function editSlot(i){let s=retainers[current].slots[i];s.qty=+document.getElementById('qty').value;s.price=+document.getElementById('price').value;s.fee=+document.getElementById('fee').value;closeSheet();renderSlots();toast('出品情報を更新した');}
+function recordSale(i){let s=retainers[current].slots[i];sales.push({name:s.name,qty:s.qty,price:s.price,retainer:retainers[current].name,date:new Date().toLocaleString('ja-JP')});s.listed=false;closeSheet();renderSlots();renderAggregate();toast('売却記録に追加（デモ）');}
+function withdraw(i){retainers[current].slots[i].listed=false;closeSheet();renderSlots();renderAggregate();toast('出品を取り下げた');}
+function openFree(i){document.getElementById('sheet').innerHTML=`<h3>自由枠 ${i+1}</h3><div class="field"><label>商材名</label><input placeholder="商材名を入力"></div><div class="field"><label>出品数量</label><input type="number" value="99"></div><div class="field"><label>出品価格</label><input type="number" value="1000"></div><div class="actions"><button class="secondary" onclick="closeSheet()">キャンセル</button><button class="primary" onclick="closeSheet();toast('自由枠の登録（デモ）')">登録</button></div>`;document.getElementById('overlay').classList.add('show');}
+function closeSheet(){document.getElementById('overlay').classList.remove('show');}
+function renderAggregate(){let totals={};let contributing=[];retainers[current].slots.forEach(s=>{if(s.listed)return;contributing.push(s.name);expand(s.name,1,totals);});let entries=Object.entries(totals).sort((a,b)=>a[0].localeCompare(b[0],'ja'));document.getElementById('targetCount').textContent=`未出品 ${contributing.length} 枠を対象`;document.getElementById('baseKinds').textContent=entries.length+' 種類';document.getElementById('aggregateList').innerHTML=`<div class="group-label">一次素材（採集・入手する素材）</div>`+entries.map(([n,q])=>`<div class="mat-row"><div><div class="mat-name">${n}</div><div class="mat-source">未出品商材のレシピから集計</div></div><div><span class="mat-qty">${q}</span><span class="mat-unit">個</span></div></div>`).join('')+`<div class="group-label">集計対象の未出品商材</div><div style="font-size:10px;color:var(--muted);line-height:1.8;padding:0 2px">${contributing.length?contributing.join(' / '):'未出品の固定枠はありません'}</div>`;}
+function expand(name,mult,out){let r=recipes[name];if(!r){out[name]=(out[name]||0)+mult;return;}Object.entries(r).forEach(([child,q])=>expand(child,mult*q,out));}
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display='none',1800);}
+renderSlots();renderAggregate();
 </script>
-</body>
-</html>
+</body></html>
